@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Hide Next.js dev tools indicator completely */
+nextjs-portal,
+#nextjs-portal,
+[data-nextjs-toast] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@theme {
+  --color-background: #050505;
+  --color-surface: #0B0B0B;
+  --color-surface-hover: #111111;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.14);
+  
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 40s linear infinite;
+  --animate-arsenal-marquee: arsenal-marquee 40s linear infinite;
+  --animate-arsenal-marquee-reverse: arsenal-marquee-reverse 40s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes arsenal-marquee {
+    0% { transform: translateX(-25%); }
+    100% { transform: translateX(-37.5%); }
+  }
+  @keyframes arsenal-marquee-reverse {
+    0% { transform: translateX(-37.5%); }
+    100% { transform: translateX(-25%); }
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: #e5e5e5;
+  /* Subtle starfield/noise pattern */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    radial-gradient(circle at 70% 90%, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+
+/* Hide scrollbar for clean aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2a;
+}
+
